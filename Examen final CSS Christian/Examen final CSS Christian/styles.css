@@ -1,0 +1,56 @@
+:root{
+  --ups-navy: #002B5B;
+  --ups-celeste: #00A6ED;
+  --ups-lightgray: #F5F5F5;
+}
+
+/* Mapear clases usadas en HTML */
+.text-ups-navy { color: var(--ups-navy); }
+.bg-ups-navy { background-color: var(--ups-navy); }
+.bg-ups-celeste { background-color: var(--ups-celeste); }
+.bg-ups-lightgray { background-color: var(--ups-lightgray); }
+
+/* Animación combinada: fade-in + slide-up */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide {
+  animation-name: fadeSlideIn;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(.16,.84,.35,1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* Transición suave para botones/menú */
+.transition-button {
+  transition: transform 180ms ease, background-color 160ms ease, color 160ms ease;
+}
+.transition-menu {
+  transition: color 160ms ease;
+}
+a:hover.transition-button { transform: translateY(-2px); }
+
+/* Accesibilidad: foco visible */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid rgba(0,166,237,0.22);
+  outline-offset: 2px;
+}
+
+/* Respetar preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide,
+  .transition-button,
+  .transition-menu {
+    animation: none !important;
+    transition: none !important;
+  }
+}
